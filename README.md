@@ -19,7 +19,7 @@ omarchy theme install https://github.com/derekross/omarchy-nostr-purple-theme
 | Background | `#09050f` |
 | Accent (borders, selection, prompt) | `#a03df0` |
 | Text | `#e4d3f7` |
-| Magenta | `#d063ff` |
+| Magenta | `#a03df0` |
 | Orange | `#ffa53d` |
 | Keyboard / RGB lighting | `#9000b8` |
 
