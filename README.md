@@ -48,6 +48,54 @@ google-chrome-stable --headless=new --hide-scrollbars --window-size=3440,1440 \
 
 The text uses JetBrainsMono Nerd Font, which Omarchy ships.
 
+## Screensaver
+
+[Nostr Screensaver](https://github.com/derekross/omarchy-nostr-screensaver) is
+made to go with this theme: falling event text that forms these wallpapers, in
+the theme's purple. It's a separate plugin, since themes can't include one.
+
+## Extras
+
+Installing the theme colors your desktop and terminals, foot included. The
+extras below are optional: Omarchy doesn't install them for you, so nothing in
+`extras/` runs or changes anything until you copy it yourself.
+
+```bash
+cd ~/.config/omarchy/themes/nostr-purple/extras
+```
+
+**cliamp**: colors only. Run this with cliamp open.
+
+```bash
+mkdir -p ~/.config/cliamp/themes
+cp cliamp.toml ~/.config/cliamp/themes/nostr-purple.toml
+cliamp theme nostr-purple
+```
+
+**fastfetch**: a short script that colors the logo and labels with the accent of
+whichever theme you're on. It runs after every theme change, so read it first.
+
+```bash
+mkdir -p ~/.config/fastfetch
+cp -n /etc/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
+omarchy hook install theme-set fastfetch-logo
+./fastfetch-logo
+```
+
+To undo it, delete `~/.config/omarchy/hooks/theme-set.d/fastfetch-logo` and move
+`~/.config/fastfetch/config.jsonc.before-theme` back to `config.jsonc`.
+
+**Screensaver art**: text versions of the wallpapers for Omarchy's own
+screensaver, which animates them in its own colors, not the theme's. Preview
+one, then keep it:
+
+```bash
+omarchy-launch-screensaver force --input screensavers/1-ostrich.txt
+cp screensavers/1-ostrich.txt ~/.config/omarchy/branding/screensaver.txt
+```
+
+`omarchy branding screensaver reset` brings back the Omarchy logo.
+
 ## Credits
 
 The ostrich is from [mbarulli/nostr-logo](https://github.com/mbarulli/nostr-logo),

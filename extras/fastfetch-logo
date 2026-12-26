@@ -1,0 +1,15 @@
+#!/bin/bash
+# Color the fastfetch logo and labels with the current Omarchy theme's accent.
+# Optional: runs after every theme change once you install it (see the README).
+# Edits only ~/.config/fastfetch/config.jsonc, and keeps the original beside it.
+colors=~/.local/state/omarchy/current/theme/colors.toml
+config=~/.config/fastfetch/config.jsonc
+accent=$(sed -nE 's/^accent *= *"(#[0-9A-Fa-f]{6})".*/\1/p' "$colors" | head -1)
+[[ -n $accent && -f $config ]] || exit 0
+[[ -e $config.before-theme ]] || cp "$config" "$config.before-theme"
+rgb="$((16#${accent:1:2}));$((16#${accent:3:2}));$((16#${accent:5:2}))"
+sed -i -E \
+  -e "s/(\"color\": *\{ *\"1\": *\")[^\"]*/\1$accent/" \
+  -e "s/(\"keyColor\": *\")[^\"]*/\1$accent/" \
+  -e "s/\{#1;(32|38;2;[0-9;]+)\}/{#1;38;2;$rgb}/" \
+  "$config"

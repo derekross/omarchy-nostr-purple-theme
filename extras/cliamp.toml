@@ -1,0 +1,9 @@
+# Nostr Purple for cliamp
+accent = "#a03df0"
+bright_fg = "#fbf5ff"
+fg = "#967bbb"
+# Spectrum visualizer: low, middle, top. cliamp also uses these for
+# playing/volume, warnings and errors.
+green = "#a03df0"
+yellow = "#c07df5"
+red = "#e0befb"
